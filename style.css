@@ -1,35 +1,162 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const upiId = '7070741415@ybl';
-    const creatorName = 'Creator Name/Channel Name'; // यहाँ अपना नाम या चैनल का नाम डालें
-    const upiDonateButton = document.getElementById('upiDonateButton');
-    const amountInput = document.getElementById('amount');
-    const amountButtons = document.querySelectorAll('.amount-btn');
+/* बेसिक रीसेट और फ़ॉन्ट */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-    // 1. पूर्व-निर्धारित राशि बटन (Preset Amount Buttons)
-    amountButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // बटन की राशि को इनपुट फ़ील्ड में सेट करें
-            amountInput.value = button.getAttribute('data-amount');
-        });
-    });
+/* हेडर स्टाइल */
+.main-header {
+    background-color: #4CAF50; /* हरा रंग */
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
 
-    // 2. दान बटन पर क्लिक होने पर
-    upiDonateButton.addEventListener('click', () => {
-        const amount = amountInput.value;
+.main-header h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.5em;
+}
 
-        if (amount > 0) {
-            // UPI डीप-लिंक फ़ॉर्मेट बनाना (UPI Deep-Link Format)
-            // upi://pay?pa=UPI_ID&pn=PAYEE_NAME&am=AMOUNT&cu=INR
-            const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(creatorName)}&am=${amount}&cu=INR`;
-            
-            // यूज़र को UPI लिंक पर रीडायरेक्ट करें
-            window.location.href = upiLink;
-            
-            // वैकल्पिक: आप यहाँ एक अलर्ट भी दिखा सकते हैं
-            // alert('आपका UPI ऐप खुलने वाला है। कृपया दान पूरा करें।');
+/* मुख्य दान अनुभाग */
+.donation-section {
+    background-color: white;
+    padding: 40px;
+    margin: 30px 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
 
-        } else {
-            alert('कृपया दान की राशि दर्ज करें।');
-        }
-    });
-});
+.donation-section h2 {
+    color: #2e7d32; /* गहरा हरा */
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* फॉर्म ग्रुपिंग */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+}
+
+/* इनपुट फ़ील्ड */
+input[type="number"],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-size: 16px;
+}
+
+/* पूर्व-निर्धारित राशि बटन कंटेनर */
+.preset-amounts {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+/* --- नया स्टाइल: अलग-अलग प्रीसेट बटन के लिए रंग --- */
+
+.amount-btn {
+    color: white; /* टेक्स्ट का रंग */
+    border: none;
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    flex-grow: 1;
+    margin-right: 10px;
+    transition: background-color 0.2s, transform 0.2s;
+    font-size: 1.1em;
+}
+
+/* ₹101 बटन - हल्का नीला */
+.preset-amounts button:nth-child(1) {
+    background-color: #2196F3; 
+}
+.preset-amounts button:nth-child(1):hover {
+    background-color: #1976D2;
+    transform: translateY(-2px);
+}
+
+/* ₹501 बटन - नारंगी */
+.preset-amounts button:nth-child(2) {
+    background-color: #FF9800; 
+}
+.preset-amounts button:nth-child(2):hover {
+    background-color: #F57C00;
+    transform: translateY(-2px);
+}
+
+/* ₹1100 बटन - बैंगनी */
+.preset-amounts button:nth-child(3) {
+    background-color: #9C27B0; 
+    margin-right: 0; /* आखिरी बटन का मार्जिन हटाएँ */
+}
+.preset-amounts button:nth-child(3):hover {
+    background-color: #7B1FA2;
+    transform: translateY(-2px);
+}
+
+/* --- मुख्य दान बटन का रंग --- */
+.donate-button {
+    width: 100%;
+    background-color: #E91E63; /* गहरा गुलाबी/लाल */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    margin-top: 15px;
+}
+
+.donate-button:hover {
+    background-color: #C2185B;
+    transform: scale(1.02);
+}
+
+/* QR कोड डिस्प्ले स्टाइलिंग */
+#qrCodeDisplay {
+    border: 2px solid #ddd;
+    background-color: #fafafa;
+}
+
+/* सुरक्षा नोट */
+.security-note {
+    text-align: center;
+    margin-top: 20px;
+    font-style: italic;
+    color: #9e9e9e;
+    font-size: 0.9em;
+}
+
+/* फ़ूटर */
+.main-footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: white;
+    margin-top: 30px;
+}
