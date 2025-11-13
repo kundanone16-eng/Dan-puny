@@ -1,21 +1,8 @@
-<main class="donation-section">
-        <h2>अपना योगदान दें (UPI द्वारा)</h2>
-        
-        <div id="donation-interface">
-            <div class="form-group">
-                <label for="amount">राशि दर्ज करें (₹):</label>
-                <div class="preset-amounts">
-                    <button type="button" class="amount-btn" data-amount="101">₹101</button>
-                    <button type="button" class="amount-btn" data-amount="501">₹501</button>
-                    <button type="button" class="amount-btn" data-amount="1100">₹1100</button>
-                </div>
-                <input type="number" id="amount" placeholder="अपनी इच्छानुसार राशि दर्ज करें (e.g., 500)" min="1" value="500" required>
+<div id="qrCodeDisplay" style="text-align: center; margin-top: 30px; padding: 20px; border: 1px dashed #ccc; border-radius: 8px;">
+                <p>या अपने फ़ोन से स्कैन करें:</p>
+                <img id="qrCodeImage" src="" alt="UPI QR Code" style="width: 200px; height: 200px; border: 5px solid #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                <p style="margin-top: 15px; font-weight: bold;">
+                    UPI ID: 7070741415@ybl <span style="font-size: 0.8em; color: #555;">(कॉपी करें)</span>
+                </p>
+                <button onclick="copyUpiId()" style="background-color: #f4f4f4; border: 1px solid #ddd; padding: 5px 10px; cursor: pointer; border-radius: 4px;">UPI ID कॉपी करें</button>
             </div>
-            
-            <button id="upiDonateButton" class="donate-button">UPI ऐप से दान करें</button>
-            
-            <p class="security-note">आपका UPI ID: 7070741415@ybl</p>
-            <p class="security-note">यह सीधे आपके पसंदीदा UPI ऐप (GPay/PhonePe/Paytm) में खुलेगा।</p>
-        </div>
-
-    </main>
