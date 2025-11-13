@@ -1,0 +1,35 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const upiId = '7070741415@ybl';
+    const creatorName = 'Creator Name/Channel Name'; // यहाँ अपना नाम या चैनल का नाम डालें
+    const upiDonateButton = document.getElementById('upiDonateButton');
+    const amountInput = document.getElementById('amount');
+    const amountButtons = document.querySelectorAll('.amount-btn');
+
+    // 1. पूर्व-निर्धारित राशि बटन (Preset Amount Buttons)
+    amountButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            // बटन की राशि को इनपुट फ़ील्ड में सेट करें
+            amountInput.value = button.getAttribute('data-amount');
+        });
+    });
+
+    // 2. दान बटन पर क्लिक होने पर
+    upiDonateButton.addEventListener('click', () => {
+        const amount = amountInput.value;
+
+        if (amount > 0) {
+            // UPI डीप-लिंक फ़ॉर्मेट बनाना (UPI Deep-Link Format)
+            // upi://pay?pa=UPI_ID&pn=PAYEE_NAME&am=AMOUNT&cu=INR
+            const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(creatorName)}&am=${amount}&cu=INR`;
+            
+            // यूज़र को UPI लिंक पर रीडायरेक्ट करें
+            window.location.href = upiLink;
+            
+            // वैकल्पिक: आप यहाँ एक अलर्ट भी दिखा सकते हैं
+            // alert('आपका UPI ऐप खुलने वाला है। कृपया दान पूरा करें।');
+
+        } else {
+            alert('कृपया दान की राशि दर्ज करें।');
+        }
+    });
+});
